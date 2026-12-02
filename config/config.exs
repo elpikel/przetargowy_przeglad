@@ -31,7 +31,8 @@ config :przetargowy_przeglad, Oban,
     Oban.Plugins.Pruner,
     {Oban.Plugins.Cron,
      crontab: [
-       {"0 * * * *", PrzetargowyPrzeglad.Workers.FetchTendersNotices, args: %{"days" => 60}},
+       # Daily at 5 AM, before alerts go out at 6 AM
+       {"0 5 * * *", PrzetargowyPrzeglad.Workers.FetchTendersNotices, args: %{"days" => 60}},
        {"0 6 * * *", PrzetargowyPrzeglad.Workers.SendAlerts},
        # Stripe handles subscription renewals automatically via webhooks
        # This worker expires subscriptions that weren't renewed (backup for webhook failures)
