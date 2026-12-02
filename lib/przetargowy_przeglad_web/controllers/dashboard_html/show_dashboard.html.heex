@@ -65,99 +65,99 @@
           <div class="section-divider"></div>
           <div class="section-content">
             <form id="alertsFormFree" action="/dashboard/alerts" method="POST">
-            <input
-              type="hidden"
-              name="_csrf_token"
-              value={Plug.CSRFProtection.get_csrf_token()}
-            />
-            <% current_tender_category =
-              @alert && (@alert.rules[:tender_category] || @alert.rules["tender_category"]) %>
-            <% current_region = @alert && (@alert.rules[:region] || @alert.rules["region"]) %>
-            <div class="form-group">
-              <label class="form-label">Rodzaj zamówienia</label>
-              <select name="tender_category" class="form-select" required>
-                <option value="">Wybierz rodzaj zamówienia</option>
-                <option value="Dostawy" selected={current_tender_category == "Dostawy"}>
-                  Dostawy
-                </option>
-                <option value="Usługi" selected={current_tender_category == "Usługi"}>
-                  Usługi
-                </option>
-                <option
-                  value="Roboty budowlane"
-                  selected={current_tender_category == "Roboty budowlane"}
-                >
-                  Roboty budowlane
-                </option>
-              </select>
-              <p class="form-hint">W planie darmowym możesz wybrać jeden rodzaj zamówienia</p>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Region</label>
-              <select name="region" class="form-select" required>
-                <option value="">Wybierz województwo</option>
-                <option value="dolnoslaskie" selected={current_region == "dolnoslaskie"}>
-                  Dolnośląskie
-                </option>
-                <option
-                  value="kujawsko-pomorskie"
-                  selected={current_region == "kujawsko-pomorskie"}
-                >
-                  Kujawsko-pomorskie
-                </option>
-                <option value="lubelskie" selected={current_region == "lubelskie"}>
-                  Lubelskie
-                </option>
-                <option value="lubuskie" selected={current_region == "lubuskie"}>
-                  Lubuskie
-                </option>
-                <option value="lodzkie" selected={current_region == "lodzkie"}>Łódzkie</option>
-                <option value="malopolskie" selected={current_region == "malopolskie"}>
-                  Małopolskie
-                </option>
-                <option value="mazowieckie" selected={current_region == "mazowieckie"}>
-                  Mazowieckie
-                </option>
-                <option value="opolskie" selected={current_region == "opolskie"}>
-                  Opolskie
-                </option>
-                <option value="podkarpackie" selected={current_region == "podkarpackie"}>
-                  Podkarpackie
-                </option>
-                <option value="podlaskie" selected={current_region == "podlaskie"}>
-                  Podlaskie
-                </option>
-                <option value="pomorskie" selected={current_region == "pomorskie"}>
-                  Pomorskie
-                </option>
-                <option value="slaskie" selected={current_region == "slaskie"}>Śląskie</option>
-                <option value="swietokrzyskie" selected={current_region == "swietokrzyskie"}>
-                  Świętokrzyskie
-                </option>
-                <option
-                  value="warminsko-mazurskie"
-                  selected={current_region == "warminsko-mazurskie"}
-                >
-                  Warmińsko-mazurskie
-                </option>
-                <option value="wielkopolskie" selected={current_region == "wielkopolskie"}>
-                  Wielkopolskie
-                </option>
-                <option
-                  value="zachodniopomorskie"
-                  selected={current_region == "zachodniopomorskie"}
-                >
-                  Zachodniopomorskie
-                </option>
-              </select>
-              <p class="form-hint">W planie darmowym możesz wybrać jeden region</p>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
-            </div>
-          </form>
-        </div>
-      </section>
+              <input
+                type="hidden"
+                name="_csrf_token"
+                value={Plug.CSRFProtection.get_csrf_token()}
+              />
+              <% current_tender_category =
+                @alert.rules[:tender_category] || @alert.rules["tender_category"] %>
+              <% current_region = @alert.rules[:region] || @alert.rules["region"] %>
+              <div class="form-group">
+                <label class="form-label">Rodzaj zamówienia</label>
+                <select name="tender_category" class="form-select" required>
+                  <option value="">Wybierz rodzaj zamówienia</option>
+                  <option value="Dostawy" selected={current_tender_category == "Dostawy"}>
+                    Dostawy
+                  </option>
+                  <option value="Usługi" selected={current_tender_category == "Usługi"}>
+                    Usługi
+                  </option>
+                  <option
+                    value="Roboty budowlane"
+                    selected={current_tender_category == "Roboty budowlane"}
+                  >
+                    Roboty budowlane
+                  </option>
+                </select>
+                <p class="form-hint">W planie darmowym możesz wybrać jeden rodzaj zamówienia</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Region</label>
+                <select name="region" class="form-select" required>
+                  <option value="">Wybierz województwo</option>
+                  <option value="dolnoslaskie" selected={current_region == "dolnoslaskie"}>
+                    Dolnośląskie
+                  </option>
+                  <option
+                    value="kujawsko-pomorskie"
+                    selected={current_region == "kujawsko-pomorskie"}
+                  >
+                    Kujawsko-pomorskie
+                  </option>
+                  <option value="lubelskie" selected={current_region == "lubelskie"}>
+                    Lubelskie
+                  </option>
+                  <option value="lubuskie" selected={current_region == "lubuskie"}>
+                    Lubuskie
+                  </option>
+                  <option value="lodzkie" selected={current_region == "lodzkie"}>Łódzkie</option>
+                  <option value="malopolskie" selected={current_region == "malopolskie"}>
+                    Małopolskie
+                  </option>
+                  <option value="mazowieckie" selected={current_region == "mazowieckie"}>
+                    Mazowieckie
+                  </option>
+                  <option value="opolskie" selected={current_region == "opolskie"}>
+                    Opolskie
+                  </option>
+                  <option value="podkarpackie" selected={current_region == "podkarpackie"}>
+                    Podkarpackie
+                  </option>
+                  <option value="podlaskie" selected={current_region == "podlaskie"}>
+                    Podlaskie
+                  </option>
+                  <option value="pomorskie" selected={current_region == "pomorskie"}>
+                    Pomorskie
+                  </option>
+                  <option value="slaskie" selected={current_region == "slaskie"}>Śląskie</option>
+                  <option value="swietokrzyskie" selected={current_region == "swietokrzyskie"}>
+                    Świętokrzyskie
+                  </option>
+                  <option
+                    value="warminsko-mazurskie"
+                    selected={current_region == "warminsko-mazurskie"}
+                  >
+                    Warmińsko-mazurskie
+                  </option>
+                  <option value="wielkopolskie" selected={current_region == "wielkopolskie"}>
+                    Wielkopolskie
+                  </option>
+                  <option
+                    value="zachodniopomorskie"
+                    selected={current_region == "zachodniopomorskie"}
+                  >
+                    Zachodniopomorskie
+                  </option>
+                </select>
+                <p class="form-hint">W planie darmowym możesz wybrać jeden region</p>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+              </div>
+            </form>
+          </div>
+        </section>
       <% else %>
         <!-- Empty state for free users without alerts -->
         <section class="settings-section" id="alertsFreeSection">

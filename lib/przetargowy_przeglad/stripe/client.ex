@@ -21,6 +21,8 @@ defmodule PrzetargowyPrzeglad.Stripe.Client do
 
   @behaviour PrzetargowyPrzeglad.Stripe.ClientBehaviour
 
+  alias Stripe.Checkout.Session
+
   require Logger
 
   @doc """
@@ -55,7 +57,7 @@ defmodule PrzetargowyPrzeglad.Stripe.Client do
         Map.put(checkout_params, :customer_email, params.customer_email)
       end
 
-    case Stripe.Checkout.Session.create(checkout_params) do
+    case Session.create(checkout_params) do
       {:ok, session} ->
         Logger.info("Stripe checkout session created: id=#{session.id}")
         {:ok, %{session_id: session.id, checkout_url: session.url}}
@@ -70,7 +72,7 @@ defmodule PrzetargowyPrzeglad.Stripe.Client do
   Retrieves a Checkout Session by ID.
   """
   def get_checkout_session(session_id) do
-    case Stripe.Checkout.Session.retrieve(session_id, %{expand: ["subscription", "customer"]}) do
+    case Session.retrieve(session_id, %{expand: ["subscription", "customer"]}) do
       {:ok, session} ->
         {:ok, session}
 

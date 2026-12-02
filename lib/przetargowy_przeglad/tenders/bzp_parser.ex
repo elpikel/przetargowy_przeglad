@@ -303,18 +303,16 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParser do
           end
 
         :collecting ->
-          cond do
-            is_heading?(child) ->
-              {:done, acc}
+          if is_heading?(child) do
+            {:done, acc}
+          else
+            text = child |> extract_node_text() |> String.trim()
 
-            true ->
-              text = extract_node_text(child) |> String.trim()
-
-              if text != "" do
-                {:collecting, acc ++ [text]}
-              else
-                {:collecting, acc}
-              end
+            if text == "" do
+              {:collecting, acc}
+            else
+              {:collecting, acc ++ [text]}
+            end
           end
 
         :done ->
@@ -328,8 +326,7 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParser do
     end
   end
 
-  defp is_h3_with_prefix_and_keyword?({tag, _attrs, _children} = el, prefix, keyword)
-       when tag in ["h3", "H3"] do
+  defp is_h3_with_prefix_and_keyword?({tag, _attrs, _children} = el, prefix, keyword) when tag in ["h3", "H3"] do
     text = Floki.text(el)
     String.contains?(text, prefix) and String.contains?(text, keyword)
   end

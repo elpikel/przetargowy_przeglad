@@ -274,7 +274,7 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParserTest do
 
     test "extracts criterion name and weight", %{parsed: parsed} do
       criterion = Enum.find(parsed.kryteria, fn c -> c.name == "Cena" end)
-      assert criterion != nil
+      assert criterion
       assert criterion.weight == 100
     end
   end
@@ -491,7 +491,7 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParserTest do
 
     test "extracts first criterion (Cena 60%)", %{parsed: parsed} do
       cena = Enum.find(parsed.kryteria, fn c -> c.name == "Cena" end)
-      assert cena != nil
+      assert cena
       assert cena.weight == 60
     end
 
@@ -501,7 +501,7 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParserTest do
           c.name =~ "termin wykonania"
         end)
 
-      assert termin != nil
+      assert termin
       assert termin.weight == 40
     end
   end
@@ -661,7 +661,7 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParserTest do
 
     test "extracts wadium amount (first value)", %{parsed: parsed} do
       # The parser extracts the first amount it finds
-      assert parsed.wadium_amount != nil
+      assert parsed.wadium_amount
       assert Decimal.equal?(parsed.wadium_amount, Decimal.new("30000.00"))
     end
 
@@ -682,13 +682,13 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParserTest do
 
     test "extracts first criterion (Cena 60%)", %{parsed: parsed} do
       cena = Enum.find(parsed.kryteria, fn c -> c.name == "Cena" end)
-      assert cena != nil
+      assert cena
       assert cena.weight == 60
     end
 
     test "extracts second criterion (Termin gwarancji 40%)", %{parsed: parsed} do
       gwarancja = Enum.find(parsed.kryteria, fn c -> c.name == "Termin gwarancji" end)
-      assert gwarancja != nil
+      assert gwarancja
       assert gwarancja.weight == 40
     end
   end
@@ -800,7 +800,7 @@ defmodule PrzetargowyPrzeglad.Tenders.BzpParserTest do
 
     test "extracts Cena criterion with weight 100 (parsed from 100,00)", %{parsed: parsed} do
       cena = Enum.find(parsed.kryteria, fn c -> c.name == "Cena" end)
-      assert cena != nil
+      assert cena
       assert cena.weight == 100
     end
   end

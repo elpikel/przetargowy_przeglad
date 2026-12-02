@@ -11,7 +11,12 @@ defmodule PrzetargowyPrzegladWeb.DevStripeController do
   Simulates the Stripe checkout page in development.
   Shows a simple page with a button to simulate successful payment.
   """
-  def checkout(conn, %{"session_id" => session_id, "success_url" => success_url, "user_id" => user_id, "subscription_id" => subscription_id}) do
+  def checkout(conn, %{
+        "session_id" => session_id,
+        "success_url" => success_url,
+        "user_id" => user_id,
+        "subscription_id" => subscription_id
+      }) do
     conn
     |> put_layout(html: :root)
     |> render(:checkout,
@@ -26,7 +31,12 @@ defmodule PrzetargowyPrzegladWeb.DevStripeController do
   Simulates a successful Stripe payment.
   Triggers the webhook handler to activate the subscription.
   """
-  def simulate_payment(conn, %{"session_id" => session_id, "user_id" => user_id, "subscription_id" => subscription_id, "success_url" => success_url}) do
+  def simulate_payment(conn, %{
+        "session_id" => session_id,
+        "user_id" => user_id,
+        "subscription_id" => subscription_id,
+        "success_url" => success_url
+      }) do
     # Simulate the webhook event
     webhook_event = %{
       session_id: session_id,

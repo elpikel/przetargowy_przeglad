@@ -30,7 +30,7 @@ defmodule PrzetargowyPrzegladWeb.TenderController do
     # Load user alerts if logged in
     user_alerts =
       if current_user do
-        PrzetargowyPrzeglad.Accounts.list_user_alerts(current_user)
+        Accounts.list_user_alerts(current_user)
       else
         []
       end
@@ -88,7 +88,7 @@ defmodule PrzetargowyPrzegladWeb.TenderController do
 
     user_alerts =
       if current_user do
-        PrzetargowyPrzeglad.Accounts.list_user_alerts(current_user)
+        Accounts.list_user_alerts(current_user)
       else
         []
       end
@@ -295,8 +295,7 @@ defmodule PrzetargowyPrzegladWeb.TenderController do
         query && query != "" ->
           items ++
             [
-              {"Wyniki dla: #{query}",
-               "https://przetargowyprzeglad.pl/przetargi?q=#{URI.encode_www_form(query)}"}
+              {"Wyniki dla: #{query}", "https://przetargowyprzeglad.pl/przetargi?q=#{URI.encode_www_form(query)}"}
             ]
 
         regions != [] && length(regions) == 1 ->
@@ -463,8 +462,7 @@ defmodule PrzetargowyPrzegladWeb.TenderController do
     %{
       "regions" => params["regions"] || [],
       "industries" => [],
-      "keywords" =>
-        if(params["keyword"] && params["keyword"] != "", do: [params["keyword"]], else: [])
+      "keywords" => if(params["keyword"] && params["keyword"] != "", do: [params["keyword"]], else: [])
     }
   end
 end

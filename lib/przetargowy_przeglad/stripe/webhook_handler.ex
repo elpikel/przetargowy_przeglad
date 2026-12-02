@@ -388,7 +388,7 @@ defmodule PrzetargowyPrzeglad.Stripe.WebhookHandler do
   defp to_json_safe(struct) when is_struct(struct) do
     struct
     |> Map.from_struct()
-    |> Map.drop([:__meta__])
+    |> Map.delete(:__meta__)
     |> to_json_safe()
   end
 

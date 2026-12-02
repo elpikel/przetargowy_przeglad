@@ -1,6 +1,5 @@
 defmodule PrzetargowyPrzegladWeb.SitemapController do
   use PrzetargowyPrzegladWeb, :controller
-  use PrzetargowyPrzegladWeb, :verified_routes
 
   import Ecto.Query
 

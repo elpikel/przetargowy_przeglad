@@ -1,8 +1,5 @@
 import Config
 
-# Set environment to test (used by webhook controller to skip signature verification)
-config :przetargowy_przeglad, :env, :test
-
 # Print only warnings and errors during test
 config :logger, level: :warning
 
@@ -36,6 +33,9 @@ config :przetargowy_przeglad, PrzetargowyPrzegladWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: 4002],
   secret_key_base: "V+IzNbD+3lhzHnRi47aZICC7PgWo3onpDQ0HJKJHT97YHlnJI09tj+ByiueEGxwY",
   server: false
+
+# Set environment to test (used by webhook controller to skip signature verification)
+config :przetargowy_przeglad, :env, :test
 
 config :przetargowy_przeglad, :stripe,
   price_id: "price_test_fake",

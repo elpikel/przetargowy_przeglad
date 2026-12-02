@@ -208,10 +208,8 @@ defmodule PrzetargowyPrzegladWeb.ReportController do
       "@type" => "Report",
       "headline" => report.title,
       "description" => report.meta_description,
-      "datePublished" =>
-        report.inserted_at |> DateTime.from_naive!("Etc/UTC") |> DateTime.to_iso8601(),
-      "dateModified" =>
-        report.updated_at |> DateTime.from_naive!("Etc/UTC") |> DateTime.to_iso8601(),
+      "datePublished" => report.inserted_at |> DateTime.from_naive!("Etc/UTC") |> DateTime.to_iso8601(),
+      "dateModified" => report.updated_at |> DateTime.from_naive!("Etc/UTC") |> DateTime.to_iso8601(),
       "author" => %{
         "@type" => "Organization",
         "name" => "Przetargowy Przegląd",

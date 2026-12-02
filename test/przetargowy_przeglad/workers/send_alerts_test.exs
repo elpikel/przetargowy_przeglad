@@ -222,13 +222,7 @@ defmodule PrzetargowyPrzeglad.Workers.SendAlertsTest do
       assert :ok = perform_job(SendAlerts, %{})
 
       # Assert emails were sent to both users
-      assert_email_sent(fn email ->
-        email.to == [{"user1@example.com", "user1@example.com"}]
-      end)
-
-      assert_email_sent(fn email ->
-        email.to == [{"user2@example.com", "user2@example.com"}]
-      end)
+      assert sent_recipients() == ["user1@example.com", "user2@example.com"]
     end
 
     test "maps all regions to correct province codes" do
@@ -280,11 +274,8 @@ defmodule PrzetargowyPrzeglad.Workers.SendAlertsTest do
       assert :ok = perform_job(SendAlerts, %{})
 
       # All 16 users should receive emails
-      for {region, _} <- regions_to_codes do
-        assert_email_sent(fn email ->
-          email.to == [{"test-#{region}@example.com", "test-#{region}@example.com"}]
-        end)
-      end
+      expected = Enum.sort(for {region, _} <- regions_to_codes, do: "test-#{region}@example.com")
+      assert sent_recipients() == expected
     end
 
     test "maps all tender categories to correct order types" do
@@ -321,11 +312,19 @@ defmodule PrzetargowyPrzeglad.Workers.SendAlertsTest do
       assert :ok = perform_job(SendAlerts, %{})
 
       # All 3 users should receive emails
-      for {_, order_type} <- categories_to_types do
-        assert_email_sent(fn email ->
-          email.to == [{"test-#{order_type}@example.com", "test-#{order_type}@example.com"}]
-        end)
-      end
+      expected = Enum.sort(for {_, order_type} <- categories_to_types, do: "test-#{order_type}@example.com")
+      assert sent_recipients() == expected
+    end
+  end
+
+  # The worker sends alerts in no guaranteed order, and `assert_email_sent/1`
+  # only inspects the first email in the mailbox, so collect every delivered
+  # email and compare the recipients as a sorted list.
+  defp sent_recipients(acc \\ []) do
+    receive do
+      {:email, %Swoosh.Email{to: [{_name, address}]}} -> sent_recipients([address | acc])
+    after
+      0 -> Enum.sort(acc)
     end
   end
 end
